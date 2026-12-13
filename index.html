@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harsh &amp; Ayushi &mdash; Wedding Celebrations | 24-26 January 2027</title>
+<meta name="description" content="Harsh weds Ayushi. Join us in celebration from 24th to 26th January 2027 at Barwala &amp; Botad, Gujarat." />
+<meta name="theme-color" content="#873744" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Harsh &amp; Ayushi — Wedding Invitation" />
+<meta property="og:description" content="24–26 January 2027 · Barwala &amp; Botad, Gujarat. With your blessings, our new story begins." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Great+Vibes&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CSS -->
+<script src="tailwind-config.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
+<!-- Alpine.js -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-emerald-950 text-cream font-serif antialiased">
+
+<!-- Reading progress -->
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ══════════════════════ FULL-PAGE LETTER INTRO ══════════════════════
+     The envelope fills the screen. Its top flap opens as the invitation rises. -->
+<div id="letter-intro">
+  <div id="letter-envelope" aria-hidden="true">
+    <div id="envelope-back"></div>
+    <div id="letter-card">
+      <p class="letter-kicker">With love</p>
+      <p class="letter-names">Harsh <span>&amp;</span> Ayushi</p>
+      <div class="letter-rule"></div>
+      <p class="letter-invite">Wedding Invitation</p>
+    </div>
+    <div id="envelope-front"></div>
+    <div id="envelope-flap"></div>
+  </div>
+
+  <div id="scroll-hint">
+    <button id="open-letter" type="button" class="font-sans text-[.6rem] sm:text-[.66rem] tracking-[.34em] uppercase text-emerald-900">Scroll or Tap to Open</button>
+    <div class="mt-3 flex justify-center text-gold-600 hint-bob">
+      <i data-lucide="chevrons-down" class="w-5 h-5"></i>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ FLOATING PETALS ══════════════════════ -->
+<div id="petals" aria-hidden="true"></div>
+
+<!-- ══════════════════════ MUSIC TOGGLE ══════════════════════ -->
+<!-- Background music attempts autoplay on load; some browsers require a tap first. -->
+<audio id="bg-audio" autoplay loop preload="auto"
+       src="American%20Authors%20-%20Best%20Day%20Of%20My%20Life%20%28Lyrics%29.mp3"></audio>
+<button id="music-toggle" aria-label="Toggle background music"
+        class="fixed bottom-5 right-5 z-40 h-12 w-12 rounded-full grid place-items-center glass text-gold-200 hover:text-gold-100 hover:border-gold-500/60 transition-all duration-500 shadow-2xl">
+  <i data-lucide="music" class="w-[18px] h-[18px]"></i>
+  <span id="music-ring" class="absolute inset-0 rounded-full border border-gold-500/0 transition-all duration-500"></span>
+</button>
+
+<!-- ══════════════════════ NAVIGATION ══════════════════════ -->
+<nav id="topnav" class="fixed top-0 inset-x-0 z-50 border-b border-transparent" x-data="{ open: false }">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+    <a href="#hero" class="font-script text-2xl gold-text leading-none">H &amp; A</a>
+
+    <div class="hidden md:flex items-center gap-9 font-sans text-[.66rem] tracking-[.24em] uppercase text-cream/80">
+      <a href="#story"     class="navlink hover:text-gold-200 transition">Our Story</a>
+      <a href="#schedule"  class="navlink hover:text-gold-200 transition">Events</a>
+      <a href="#gallery"   class="navlink hover:text-gold-200 transition">Gallery</a>
+      <a href="#celebrate" class="px-5 py-2 btn-gold rounded-full">Add to Calendar</a>
+    </div>
+
+    <button id="nav-toggle" class="md:hidden text-gold-200 p-2" @click="open = !open" :aria-expanded="open" aria-label="Menu">
+      <i data-lucide="menu" x-show="!open" class="w-5 h-5"></i>
+      <i data-lucide="x" x-show="open" x-cloak class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <div x-show="open" x-cloak x-transition.origin.top
+       class="md:hidden bg-emerald-950/95 backdrop-blur-lg border-t border-gold-200/10">
+    <div class="px-6 py-5 flex flex-col gap-4 font-sans text-[.7rem] tracking-[.24em] uppercase text-cream/85">
+      <a href="#story"     @click="open=false" class="py-1">Our Story</a>
+      <a href="#schedule"  @click="open=false" class="py-1">Events</a>
+      <a href="#gallery"   @click="open=false" class="py-1">Gallery</a>
+      <a href="#celebrate" @click="open=false" class="py-1 text-gold-300">Add to Calendar</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<!-- ══════════ CARD DECK: every section is a pinned full-screen card ══════════ -->
+<div id="deck">
+
+<!-- ══════════════════════ HERO — the letter opens onto this ══════════════════════ -->
+<!-- #intro is the letter runway: the hero sticks to the viewport through it. -->
+<div id="intro" class="slot">
+<header id="hero" class="card relative flex items-center justify-center overflow-hidden noise">
+  <!-- oversized so the parallax drift never exposes an edge -->
+  <div class="par absolute inset-x-0 -top-[14%] -bottom-[14%]" data-par="0.14">
+    <img src="pic1.JPG"
+         alt="" aria-hidden="true"
+         class="w-full h-full object-cover opacity-[.72] scale-105"
+         onerror="this.style.display='none'" />
+  </div>
+  <div class="absolute inset-0">
+    <div class="hero-photo-shade absolute inset-0"></div>
+    <div class="hero-photo-glow absolute inset-0"></div>
+  </div>
+
+  <!-- Corner flourishes -->
+  <div class="pointer-events-none absolute inset-4 sm:inset-8 border border-gold-200/10 rounded-[3px]"></div>
+  <div class="pointer-events-none absolute top-6 left-6 sm:top-10 sm:left-10 w-14 h-14 border-t border-l border-gold-500/40"></div>
+  <div class="pointer-events-none absolute top-6 right-6 sm:top-10 sm:right-10 w-14 h-14 border-t border-r border-gold-500/40"></div>
+  <div class="pointer-events-none absolute bottom-6 left-6 sm:bottom-10 sm:left-10 w-14 h-14 border-b border-l border-gold-500/40"></div>
+  <div class="pointer-events-none absolute bottom-6 right-6 sm:bottom-10 sm:right-10 w-14 h-14 border-b border-r border-gold-500/40"></div>
+
+  <!-- w-full + min-w-0 so this flex child can shrink instead of overflowing
+       narrow phones; the countdown boxes then compress to fit. -->
+  <div id="hero-inner" class="relative z-10 w-full min-w-0 text-center px-5 sm:px-6 py-10 max-w-4xl">
+    <p class="reveal hero-eyebrow font-sans text-[.6rem] sm:text-[.7rem] tracking-[.45em] uppercase text-gold-200/75">
+      Together With Our Families
+    </p>
+
+    <div class="hero-names hero-pair mt-8 sm:mt-10">
+      <figure id="hero-harsh" class="hero-person">
+        <figcaption>
+          <h1 class="font-script gold-text">Harsh</h1>
+        </figcaption>
+      </figure>
+
+      <span id="hero-amp" class="hero-amp font-serif italic">&amp;</span>
+
+      <figure id="hero-ayushi" class="hero-person">
+        <figcaption>
+          <h1 class="font-script gold-text">Ayushi</h1>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div id="hero-rule" class="hero-rule mt-10 flex items-center justify-center">
+      <div class="divider w-40 sm:w-64"></div>
+    </div>
+
+    <!-- Neither date nor place on this screen: the names and the countdown
+         carry it, and both the day and the venue are revealed under the foil. -->
+
+    <!-- Countdown -->
+    <div id="hero-cd" class="hero-cd mt-12 sm:mt-14">
+      <p class="hero-cd-label font-sans text-[.58rem] tracking-[.34em] uppercase text-gold-200/55 mb-5">Counting Down To Forever</p>
+      <div id="countdown" class="flex items-stretch justify-center gap-2.5 sm:gap-4"></div>
+      <p id="cd-note" class="mt-5 font-serif italic text-gold-100/60 text-sm"></p>
+    </div>
+
+    <!-- No buttons here: the hero is names and countdown only. Events are
+         available in the nav, and the scroll cue below
+         carries you onward. -->
+  </div>
+
+  <a id="hero-scroll-cue" href="#story" class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-gold-200/60 hover:text-gold-200 transition" aria-label="Scroll down">
+    <i data-lucide="chevron-down" class="w-6 h-6 animate-bounce"></i>
+  </a>
+
+  <!-- a soft green veil that lifts as the envelope reveals the hero -->
+  <div id="reveal-veil"></div>
+</header>
+<div class="slot-runway" aria-hidden="true"></div>
+</div>
+
+
+<!-- ══════════════════════ SAVE THE DATE (scratch reveal) ══════════════════════ -->
+<div class="slot">
+<section id="scratch" class="card relative overflow-hidden noise">
+  <div class="scratch-glow absolute inset-0 pointer-events-none"></div>
+
+  <div class="card-center relative z-10 w-full min-w-0 max-w-2xl mx-auto px-5 sm:px-6 text-center">
+    <!-- The letter has already said who. This screen answers only "when", so
+         it must not repeat the hero's opening line. -->
+    <p class="font-sans text-[.6rem] sm:text-[.68rem] tracking-[.45em] uppercase text-gold-200/75">
+      And The Date Is
+    </p>
+    <h2 class="mt-4 font-script text-4xl sm:text-6xl gold-text">Save The Date</h2>
+
+    <p class="mt-4 font-sans text-[.62rem] sm:text-[.68rem] tracking-[.26em] uppercase text-cream/55">
+      Swipe away the shimmer to uncover the celebration
+    </p>
+
+    <!-- the prize sits in the DOM underneath; the foil on top is decorative -->
+    <div id="scratch-wrap" class="mt-7 mx-auto relative select-none">
+      <div id="scratch-prize">
+        <p class="font-sans text-[.55rem] sm:text-[.6rem] tracking-[.34em] uppercase text-gold-600">Tuesday</p>
+        <p class="mt-1.5 font-script text-4xl sm:text-6xl text-emerald-800">26 January</p>
+        <p class="mt-1 font-serif text-2xl sm:text-3xl tracking-[.28em] text-emerald-900/80">2027</p>
+        <div class="mt-2.5 mx-auto divider w-24"></div>
+        <!-- The venue lives here now that the hero no longer carries it, so it
+             is set large enough to read as part of the reveal. -->
+        <p class="mt-2.5 font-serif text-base sm:text-xl tracking-[.12em] uppercase text-emerald-900/90">
+          The Mahadev Hotel
+        </p>
+        <p class="mt-1 font-sans text-[.68rem] sm:text-[.8rem] tracking-[.24em] uppercase text-emerald-900/65">
+          Botad, Gujarat
+        </p>
+      </div>
+      <canvas id="scratch-canvas" aria-hidden="true"></canvas>
+      <div id="date-sparkles" aria-hidden="true"></div>
+    </div>
+
+    <button id="scratch-reveal"
+            class="mt-6 px-7 py-3 btn-outline rounded-full font-sans text-[.62rem] tracking-[.24em] uppercase">
+      Reveal the date
+    </button>
+
+    <p id="scratch-done" class="mt-5 font-script text-2xl sm:text-3xl text-gold-200/0 transition-all duration-700">
+      We can't wait to see you there
+    </p>
+  </div>
+
+</section>
+<div class="slot-runway" aria-hidden="true"></div>
+</div>
+<!-- ══════════════════════ OUR STORY ══════════════════════ -->
+<div class="slot">
+<section id="story" class="card relative paper text-emerald-900 overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <img src="DSC05068.JPG" alt="" class="w-full h-full object-cover opacity-[.42]" />
+    <div class="story-photo-wash absolute inset-0"></div>
+  </div>
+  <div class="story-grain absolute inset-0 opacity-[.55] pointer-events-none"></div>
+
+  <div class="card-center relative max-w-4xl mx-auto px-6 text-center">
+    <p class="reveal font-sans text-[.6rem] tracking-[.42em] uppercase text-gold-600">Our Story</p>
+    <h2 class="reveal d1 mt-5 font-script text-4xl sm:text-6xl text-emerald-800">A New Year, A New Beginning</h2>
+
+    <div class="reveal d1 mt-7 flex justify-center">
+      <span class="ornament inline-flex items-center text-gold-500">
+        <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+      </span>
+    </div>
+
+    <p class="reveal d2 mt-9 font-serif text-xl sm:text-[1.65rem] leading-relaxed sm:leading-[1.8] text-emerald-900/85">
+      Meeting every new year to starting our own new story &mdash; the journey took the most beautiful turn.
+      Come join us on the most important day of our new journey and shower us with your blessings.
+    </p>
+
+    <p class="reveal d3 mt-10 font-script text-3xl sm:text-4xl text-gold-600">Harsh &amp; Ayushi</p>
+
+    <div class="mt-16 grid sm:grid-cols-3 gap-5 text-left">
+      <div class="reveal from-l d1 group bg-white/60 border border-gold-500/20 rounded-sm p-7 hover:border-gold-500/60 hover:shadow-xl hover:shadow-gold-500/10 transition-all duration-500">
+        <div class="w-11 h-11 rounded-full grid place-items-center bg-emerald-800 text-gold-200 mb-5 group-hover:scale-110 transition-transform duration-500">
+          <i data-lucide="sparkles" class="w-[18px] h-[18px]"></i>
+        </div>
+        <p class="font-sans text-[.58rem] tracking-[.28em] uppercase text-gold-600">Every New Year</p>
+        <h3 class="mt-2 font-serif text-2xl text-emerald-800">How We Met</h3>
+        <p class="mt-2.5 font-sans text-sm font-light leading-relaxed text-emerald-900/70">
+          One meeting a year became the moment we quietly waited for all year long.
+        </p>
+      </div>
+
+      <div class="reveal lift d2 group bg-white/60 border border-gold-500/20 rounded-sm p-7 hover:border-gold-500/60 hover:shadow-xl hover:shadow-gold-500/10 transition-all duration-500">
+        <div class="w-11 h-11 rounded-full grid place-items-center bg-emerald-800 text-gold-200 mb-5 group-hover:scale-110 transition-transform duration-500">
+          <i data-lucide="gem" class="w-[18px] h-[18px]"></i>
+        </div>
+        <p class="font-sans text-[.58rem] tracking-[.28em] uppercase text-gold-600">The Beautiful Turn</p>
+        <h3 class="mt-2 font-serif text-2xl text-emerald-800">A Yes Forever</h3>
+        <p class="mt-2.5 font-sans text-sm font-light leading-relaxed text-emerald-900/70">
+          Two families, two hearts, one promise &mdash; and the story became ours to write together.
+        </p>
+      </div>
+
+      <div class="reveal from-r d3 group bg-white/60 border border-gold-500/20 rounded-sm p-7 hover:border-gold-500/60 hover:shadow-xl hover:shadow-gold-500/10 transition-all duration-500">
+        <div class="w-11 h-11 rounded-full grid place-items-center bg-emerald-800 text-gold-200 mb-5 group-hover:scale-110 transition-transform duration-500">
+          <i data-lucide="bell-ring" class="w-[18px] h-[18px]"></i>
+        </div>
+        <p class="font-sans text-[.58rem] tracking-[.28em] uppercase text-gold-600">26 January 2027</p>
+        <h3 class="mt-2 font-serif text-2xl text-emerald-800">The Wedding Day</h3>
+        <p class="mt-2.5 font-sans text-sm font-light leading-relaxed text-emerald-900/70">
+          With your blessings, we begin the rest of our lives at The Mahadev Hotel, Botad.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="slot-runway" aria-hidden="true"></div>
+</div>
+
+<!-- ══════════════════════ EVENT SCHEDULE ══════════════════════ -->
+<div class="slot">
+<section id="schedule" class="card relative bg-emerald-950 noise overflow-hidden"
+         x-data="{
+           side: 'groom',
+           day: '25',
+           dates: {
+             groom: [
+               { id: '25', short: '25 Jan', full: 'Monday, 25 January 2027', venue: 'Barwala', events: [
+                 { time: '7:00 AM', name: 'Ganesh Sthapana' },
+                 { time: '7:30 AM', name: 'Mandap Mahurat' },
+                 { time: '2:00 PM', name: 'Mameru' },
+                 { time: '4:00 PM', name: 'Haldi' },
+                 { time: '9:30 PM', name: 'Sangeet Garba' }
+               ] },
+               { id: '26', short: '26 Jan', full: 'Tuesday, 26 January 2027', venue: 'Botad Mahadev Banquet Hall', events: [
+                 { time: '12:30 PM', name: 'Hasta Melap' }
+               ] }
+             ],
+             bride: [
+               { id: '24', short: '24 Jan', full: 'Sunday, 24 January 2027', venue: 'Jalila', events: [
+                 { time: '2:15 PM', name: 'Ganesh Sthapana' },
+                 { time: '2:45 PM', name: 'Mandap Mahurat' }
+               ] },
+               { id: '25', short: '25 Jan', full: 'Monday, 25 January 2027', venue: 'Botad Mahadev Banquet Hall', events: [
+                 { time: '4:00 PM', name: 'Haldi' },
+                 { time: '8:00 PM', name: 'Sangeet Garba' },
+                 { time: '11:45 PM', name: 'Mameru' }
+               ] },
+               { id: '26', short: '26 Jan', full: 'Tuesday, 26 January 2027', venue: 'Botad Mahadev Banquet Hall', events: [
+                 { time: '12:30 PM', name: 'Hasta Melap' }
+               ] }
+             ]
+           },
+           chooseSide(value) { this.side = value; this.day = this.dates[value][0].id; }
+         }">
+  <div class="schedule-glow absolute inset-0 pointer-events-none"></div>
+
+  <div class="card-center relative max-w-5xl mx-auto px-6">
+    <div class="text-center">
+      <p class="reveal font-sans text-[.6rem] tracking-[.42em] uppercase text-gold-500">Celebrations</p>
+      <h2 class="reveal d1 mt-5 font-script text-4xl sm:text-6xl gold-text">Event Schedule</h2>
+      <div class="reveal d1 mt-6 flex justify-center"><div class="divider w-32"></div></div>
+      <p class="reveal d2 mt-6 font-sans text-sm font-light text-cream/60 max-w-xl mx-auto">
+        Choose Groom or Bride, then select a date to see each celebration and venue.
+      </p>
+    </div>
+
+    <div class="reveal d2 mt-10 flex justify-center">
+      <div class="inline-flex glass rounded-full p-1.5 gap-1" role="tablist" aria-label="Choose wedding side">
+        <button @click="chooseSide('groom')" :aria-selected="side === 'groom'" role="tab"
+                class="schedule-side-tab px-6 sm:px-9 py-3 rounded-full font-sans text-[.62rem] sm:text-[.68rem] tracking-[.2em] uppercase transition-all duration-300">
+          Groom's Side
+        </button>
+        <button @click="chooseSide('bride')" :aria-selected="side === 'bride'" role="tab"
+                class="schedule-side-tab px-6 sm:px-9 py-3 rounded-full font-sans text-[.62rem] sm:text-[.68rem] tracking-[.2em] uppercase transition-all duration-300">
+          Bride's Side
+        </button>
+      </div>
+    </div>
+
+    <div class="reveal d3 mt-7 flex justify-center">
+      <div class="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Choose event date">
+        <template x-for="d in dates[side]" :key="side + d.id">
+          <button @click="day = d.id" :aria-selected="day === d.id" role="tab"
+                  class="schedule-date-tab px-5 sm:px-7 py-2.5 rounded-full font-sans text-[.6rem] sm:text-[.66rem] tracking-[.16em] uppercase transition-all duration-300"
+                  x-text="d.short"></button>
+        </template>
+      </div>
+    </div>
+
+    <div class="day-stack mt-8">
+      <template x-for="d in dates[side]" :key="'panel-' + side + d.id">
+        <article x-show="day === d.id" class="day-panel glass rounded-2xl p-6 sm:p-10 text-center" :class="{ 'day-on': day === d.id }">
+          <div class="mx-auto w-14 h-14 rounded-full grid place-items-center bg-gradient-to-br from-gold-600 to-gold-300 text-emerald-900">
+            <i data-lucide="calendar-heart" class="w-6 h-6"></i>
+          </div>
+          <p class="mt-6 font-sans text-[.58rem] tracking-[.28em] uppercase text-gold-300"
+             x-text="side === 'bride' ? 'Bride’s Side' : 'Groom’s Side'"></p>
+          <h3 class="mt-2 font-serif text-2xl sm:text-3xl text-cream" x-text="d.full"></h3>
+          <p class="event-venue mt-4 font-sans text-[.64rem] sm:text-[.7rem] tracking-[.2em] uppercase" x-text="d.venue"></p>
+          <div class="event-list mt-7 mx-auto max-w-2xl space-y-2.5 text-left">
+            <template x-for="event in d.events" :key="d.id + '-' + event.name">
+              <div class="event-row flex items-center gap-4 sm:gap-6 rounded-2xl px-4 sm:px-6 py-3.5 sm:py-4">
+                <span class="event-time shrink-0 font-sans text-[.65rem] sm:text-[.72rem] tracking-[.12em]" x-text="event.time"></span>
+                <div class="min-w-0 flex-1 flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-serif text-lg sm:text-xl text-cream" x-text="event.name"></span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </article>
+      </template>
+    </div>
+  </div>
+</section>
+<div class="slot-runway" aria-hidden="true"></div>
+</div>
+<!-- ══════════════════════ GALLERY ══════════════════════ -->
+<!-- The Alpine scope lives on the SLOT, not the card, so the lightbox below can
+     sit outside the card. A card carries a transform while it animates, which
+     would otherwise become the containing block for the fixed lightbox and size
+     it to the card instead of the viewport. -->
+<div class="slot" x-data="{ open: false, src: '' }">
+<section id="gallery" class="card relative paper text-emerald-900">
+  <div class="card-center max-w-6xl mx-auto px-6">
+    <div class="text-center">
+      <h2 class="reveal d1 mt-5 font-script text-4xl sm:text-6xl text-emerald-800">Our Gallery</h2>
+      <div class="reveal d1 mt-6 flex justify-center"><div class="divider w-32"></div></div>
+      <p class="reveal d2 mt-6 font-sans text-sm font-light text-emerald-900/60 max-w-lg mx-auto">
+        A few of our favourite frames, captured along the way.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-[150px] sm:auto-rows-[200px]">
+
+      <button @click="open=true; src=$el.querySelector('img').src"
+              class="reveal zoom-in d1 gal-item group relative col-span-2 row-span-2 overflow-hidden rounded-sm img-fallback">
+        <img src="gallery/01-couple-outdoors.jpg"
+             alt="Harsh and Ayushi together outdoors" loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute top-4 right-4 h-9 w-9 rounded-full grid place-items-center bg-cream/15 backdrop-blur text-cream opacity-0 group-hover:opacity-100 transition duration-500">
+          <i data-lucide="expand" class="w-4 h-4"></i>
+        </span>
+      </button>
+
+      <button @click="open=true; src=$el.querySelector('img').src"
+              class="reveal zoom-in d2 gal-item group relative overflow-hidden rounded-sm img-fallback">
+        <img src="gallery/02-bride-portrait.jpg"
+             alt="Ayushi in her bridal outfit" loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute inset-0 bg-emerald-950/25 group-hover:bg-emerald-950/5 transition-colors duration-500"></span>
+        <span class="absolute top-3 right-3 h-8 w-8 rounded-full grid place-items-center bg-cream/15 backdrop-blur text-cream opacity-0 group-hover:opacity-100 transition duration-500">
+          <i data-lucide="expand" class="w-[14px] h-[14px]"></i>
+        </span>
+      </button>
+
+      <button @click="open=true; src=$el.querySelector('img').src"
+              class="reveal zoom-in d3 gal-item group relative overflow-hidden rounded-sm img-fallback">
+        <img src="gallery/03-groom-portrait.jpg"
+             alt="Harsh in his wedding attire" loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute inset-0 bg-emerald-950/25 group-hover:bg-emerald-950/5 transition-colors duration-500"></span>
+        <span class="absolute top-3 right-3 h-8 w-8 rounded-full grid place-items-center bg-cream/15 backdrop-blur text-cream opacity-0 group-hover:opacity-100 transition duration-500">
+          <i data-lucide="expand" class="w-[14px] h-[14px]"></i>
+        </span>
+      </button>
+
+      <button @click="open=true; src=$el.querySelector('img').src"
+              class="reveal zoom-in d4 gal-item group relative col-span-2 overflow-hidden rounded-sm img-fallback">
+        <img src="gallery/05-garba-celebration.jpg"
+             alt="Family and friends celebrating together" loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute inset-0 bg-emerald-950/25 group-hover:bg-emerald-950/5 transition-colors duration-500"></span>
+        <span class="absolute top-3 right-3 h-8 w-8 rounded-full grid place-items-center bg-cream/15 backdrop-blur text-cream opacity-0 group-hover:opacity-100 transition duration-500">
+          <i data-lucide="expand" class="w-[14px] h-[14px]"></i>
+        </span>
+      </button>
+
+      <button @click="open=true; src=$el.querySelector('img').src"
+              class="reveal zoom-in d1 gal-item group relative overflow-hidden rounded-sm img-fallback">
+        <img src="gallery/04-wedding-ceremony.jpg"
+             alt="Harsh and Ayushi during the wedding ceremony" loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute inset-0 bg-emerald-950/25 group-hover:bg-emerald-950/5 transition-colors duration-500"></span>
+        <span class="absolute top-3 right-3 h-8 w-8 rounded-full grid place-items-center bg-cream/15 backdrop-blur text-cream opacity-0 group-hover:opacity-100 transition duration-500">
+          <i data-lucide="expand" class="w-[14px] h-[14px]"></i>
+        </span>
+      </button>
+
+      <button @click="open=true; src=$el.querySelector('img').src"
+              class="reveal zoom-in d2 gal-item group relative overflow-hidden rounded-sm img-fallback">
+        <img src="gallery/06-couple-portrait.jpg"
+             alt="Harsh and Ayushi sharing a portrait" loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute inset-0 bg-emerald-950/25 group-hover:bg-emerald-950/5 transition-colors duration-500"></span>
+        <span class="absolute top-3 right-3 h-8 w-8 rounded-full grid place-items-center bg-cream/15 backdrop-blur text-cream opacity-0 group-hover:opacity-100 transition duration-500">
+          <i data-lucide="expand" class="w-[14px] h-[14px]"></i>
+        </span>
+      </button>
+
+      <button @click="open=true; src=$el.querySelector('img').src"
+              class="reveal zoom-in d3 gal-item group relative col-span-2 overflow-hidden rounded-sm img-fallback">
+        <img src="gallery/07-couple-temple.jpg"
+             alt="Harsh and Ayushi at the temple" loading="lazy" class="w-full h-full object-cover" />
+        <span class="absolute inset-0 bg-gradient-to-t from-emerald-950/70 to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-500"></span>
+        <span class="absolute top-3 right-3 h-8 w-8 rounded-full grid place-items-center bg-cream/15 backdrop-blur text-cream opacity-0 group-hover:opacity-100 transition duration-500">
+          <i data-lucide="expand" class="w-[14px] h-[14px]"></i>
+        </span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Lightbox — outside the card on purpose (see the note on the slot above) -->
+<div x-show="open" x-cloak x-transition.opacity
+     @click="open=false" @keydown.escape.window="open=false"
+     class="fixed inset-0 z-[70] bg-emerald-950/95 grid place-items-center p-5">
+  <div class="relative max-w-4xl w-full" @click.stop>
+    <img :src="src" alt="" class="w-full max-h-[78vh] object-contain rounded-sm shadow-2xl pop-in" />
+    <button @click="open=false" aria-label="Close"
+            class="absolute -top-3 -right-3 h-10 w-10 rounded-full grid place-items-center bg-gold-500 text-emerald-900 shadow-xl hover:rotate-90 transition-transform duration-500">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+  </div>
+</div>
+<div class="slot-runway" aria-hidden="true"></div>
+</div>
+
+<!-- ══════════════════════ SHARE & CALENDAR ══════════════════════ -->
+<div class="slot">
+<section id="celebrate" class="card relative bg-emerald-950 overflow-hidden">
+  <div class="celebrate-glow absolute inset-0 pointer-events-none"></div>
+
+  <div class="card-center relative max-w-4xl mx-auto px-6 text-center">
+    <p class="reveal font-sans text-[.6rem] tracking-[.42em] uppercase text-gold-500">Save The Date</p>
+    <h2 class="reveal d1 mt-5 font-script text-4xl sm:text-6xl gold-text">Don't Miss A Moment</h2>
+    <div class="reveal d1 mt-6 flex justify-center"><div class="divider w-32"></div></div>
+
+    <div class="reveal lift d2 mt-12 grid sm:grid-cols-3 gap-4">
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Harsh%20%26%20Ayushi%27s%20Wedding&dates=20270126T033000Z%2F20270126T110000Z&details=Join%20us%20for%20the%20wedding%20ceremony%20of%20Harsh%20%26%20Ayushi.&location=The%20Mahadev%20Hotel%2C%20Botad%2C%20Gujarat&ctz=Asia%2FKolkata"
+         target="_blank" rel="noopener"
+         class="group glass rounded-sm p-8 hover:border-gold-500/55 hover:-translate-y-1 transition-all duration-500">
+        <div class="mx-auto w-12 h-12 rounded-full grid place-items-center bg-gradient-to-br from-gold-600 to-gold-300 text-emerald-900 group-hover:scale-110 transition-transform duration-500">
+          <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+        </div>
+        <h3 class="mt-5 font-serif text-xl text-cream">Add to Calendar</h3>
+        <p class="mt-2 font-sans text-[.72rem] font-light text-cream/55">Google Calendar reminder for 26 Jan 2027</p>
+      </a>
+
+      <a id="wa-share" href="#" target="_blank" rel="noopener"
+         class="group glass rounded-sm p-8 hover:border-gold-500/55 hover:-translate-y-1 transition-all duration-500">
+        <div class="mx-auto w-12 h-12 rounded-full grid place-items-center bg-gradient-to-br from-gold-600 to-gold-300 text-emerald-900 group-hover:scale-110 transition-transform duration-500">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="mt-5 font-serif text-xl text-cream">Share on WhatsApp</h3>
+        <p class="mt-2 font-sans text-[.72rem] font-light text-cream/55">Invite family &amp; friends in one tap</p>
+      </a>
+
+      <button id="copy-link"
+         class="group glass rounded-sm p-8 hover:border-gold-500/55 hover:-translate-y-1 transition-all duration-500 text-center">
+        <div class="mx-auto w-12 h-12 rounded-full grid place-items-center bg-gradient-to-br from-gold-600 to-gold-300 text-emerald-900 group-hover:scale-110 transition-transform duration-500">
+          <i data-lucide="link" class="w-5 h-5"></i>
+        </div>
+        <h3 class="mt-5 font-serif text-xl text-cream">Copy Invite Link</h3>
+        <p id="copy-note" class="mt-2 font-sans text-[.72rem] font-light text-cream/55">Share this page anywhere</p>
+      </button>
+    </div>
+
+    <p class="reveal d3 mt-14 font-serif italic text-xl sm:text-2xl text-gold-100/75 max-w-2xl mx-auto">
+      &ldquo;And the two shall become one &mdash; blessed by those who love them most.&rdquo;
+    </p>
+  </div>
+</section>
+<div class="slot-runway" aria-hidden="true"></div>
+</div>
+</div><!-- /#deck -->
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer id="site-footer" class="relative py-16 text-center px-6">
+  <div class="max-w-3xl mx-auto">
+    <p id="footer-couple" class="font-script text-4xl sm:text-5xl">Harsh &amp; Ayushi</p>
+    <div class="mt-6 flex justify-center"><div class="divider w-28"></div></div>
+    <p id="footer-date" class="mt-6 font-sans text-[.62rem] tracking-[.32em] uppercase">
+      24 &ndash; 26 January 2027 &middot; Barwala &amp; Botad, Gujarat
+    </p>
+    <div id="footer-icons" class="mt-8 flex items-center justify-center gap-4">
+      <i data-lucide="flower-2" class="w-4 h-4"></i>
+      <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+      <i data-lucide="flower-2" class="w-4 h-4"></i>
+    </div>
+    <p id="footer-signoff" class="mt-8 font-sans text-[.6rem] tracking-[.2em] uppercase">
+      Made with love &middot; #HarshWedsAyushi
+    </p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
