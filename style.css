@@ -598,11 +598,15 @@
   /* Fixed theme colors keep the small feature icons legible when the CDN's
      cached emerald palette does not match the custom site palette. */
   #story .story-feature-icon {
-    color: #FFF7F6;
-    background: linear-gradient(135deg, #A84B57, #702633);
-    box-shadow: 0 4px 14px rgba(74,24,34,.2);
+    color: #FFF7F6 !important;
+    background: #00664F;
+    box-shadow: 0 4px 14px rgba(0,0,0,.2);
   }
-  #story .story-feature-icon svg { stroke: currentColor; }
+  #story .story-feature-icon svg,
+  #story .story-feature-icon svg * {
+    color: #FFF7F6 !important;
+    stroke: #FFF7F6 !important;
+  }
 
   #celebrate .celebrate-title {
     background: none;
