@@ -620,12 +620,32 @@
   #nav-mobile-menu a:last-child:hover,
   #nav-mobile-menu a:last-child:focus-visible { color: #FFF7F6; }
 
-  /* Fixed theme colors keep the small feature icons legible when the CDN's
-     cached emerald palette does not match the custom site palette. */
+  /* Keep the story and gallery on the same burgundy, blush, and script
+     treatment even when a cached Tailwind palette is applied. */
+  #story h2,
+  #gallery h2 {
+    color: #873744 !important;
+    font-family: 'Great Vibes', cursive !important;
+    line-height: 1.3;
+    padding-top: .04em;
+  }
+  #story .card-center > p:first-child {
+    color: #BD555E !important;
+    font-family: Jost, sans-serif !important;
+  }
+  #story .card-center > .reveal.d2 { color: #762B38 !important; }
+  #story .card-center > .couple-names { color: #923943 !important; }
+  #story .grid h3 { color: #873744 !important; }
+  #story .grid p { color: #843843 !important; }
+  #story .ornament { color: #BD555E !important; }
+  #gallery .card-center .reveal.d2 {
+    color: #843843 !important;
+    font-family: Jost, sans-serif !important;
+  }
   #story .story-feature-icon {
     color: #FFF7F6 !important;
-    background: #00664F;
-    box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    background: linear-gradient(135deg, #A84B57, #702633) !important;
+    box-shadow: 0 4px 14px rgba(74,24,34,.2);
   }
   #story .story-feature-icon svg,
   #story .story-feature-icon svg * {
