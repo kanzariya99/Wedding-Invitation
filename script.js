@@ -142,6 +142,7 @@ var startMusic = function () {};
   var envelopeFlap = document.getElementById('envelope-flap');
   var envelopeFront = document.getElementById('envelope-front');
   var letterCard = document.getElementById('letter-card');
+  var letterMonogram = document.getElementById('letter-monogram');
   var openButton = document.getElementById('open-letter');
   var hint = document.getElementById('scroll-hint');
   var heroInner = document.getElementById("hero-inner");
@@ -206,6 +207,15 @@ var startMusic = function () {};
     letterCard.style.opacity = String(phase(p, 0.22, 0.48));
     if (sheetProgress > 0.42) { letterCard.style.zIndex = '6'; }
     else { letterCard.style.zIndex = '2'; }
+    if (letterMonogram) {
+      var monogramIn = phase(p, 0.53, 0.60);
+      var monogramOut = phase(p, 0.68, 0.86);
+      var monogramOpacity = monogramIn * (1 - monogramOut);
+      var monogramScale = 0.60 + 1.55 * phase(p, 0.53, 0.86);
+      var monogramLift = 150 * phase(p, 0.60, 0.86);
+      letterMonogram.style.opacity = monogramOpacity.toFixed(3);
+      letterMonogram.style.transform = 'translate(-50%,' + (-monogramLift).toFixed(1) + 'px) scale(' + monogramScale.toFixed(3) + ')';
+    }
     if (envelopeFront) { envelopeFront.style.opacity = String(1 - 0.28 * sheetProgress); }
     letterIntro.style.opacity = String(1 - phase(p, 0.9, 1));
 
