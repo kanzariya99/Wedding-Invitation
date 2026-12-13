@@ -193,9 +193,8 @@
   .letter-kicker { font: 400 clamp(.62rem, 1.35vw, .86rem) Jost, sans-serif; letter-spacing: .4em; text-transform: uppercase; color: #762b38; }
   .letter-names { margin-top: .55rem; font: clamp(2.8rem, 9vw, 7rem)/1.08 'Great Vibes', cursive; color: #852d3c; text-shadow: 0 2px 0 rgba(255,255,255,.78); }
   .couple-names { font-family: 'Great Vibes', cursive !important; }
-  .couple-initial { display: inline-block; font-size: 1.13em; line-height: .8; text-transform: uppercase; vertical-align: -.015em; }
   #cd-note .couple-names { display: inline-block; font-size: 1.4em; vertical-align: -.12em; }
-  .letter-names > span:not(.couple-initial) { padding: 0 .18em; font: italic .58em 'Cormorant Garamond', Georgia, serif; color: #bd7c76; }
+  .letter-names > span { padding: 0 .18em; font: italic .58em 'Cormorant Garamond', Georgia, serif; color: #bd7c76; }
   .letter-rule { width: clamp(100px, 24vw, 190px); height: 1px; margin-top: 1rem; background: linear-gradient(90deg, transparent, #b64753, transparent); }
   .letter-invite { margin-top: .9rem; font: 400 clamp(.66rem, 1.5vw, .9rem) Jost, sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #692632; }
   #envelope-front {
