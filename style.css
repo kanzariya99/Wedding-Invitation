@@ -159,8 +159,8 @@
   #letter-intro.letter-open { display: none; }
   #letter-envelope {
     position: absolute; left: 50%; top: 47%;
-    width: min(88vw, 780px); height: clamp(250px, 44vh, 460px);
-    min-height: 250px;
+    width: min(94vw, 1120px); height: clamp(300px, 56vh, 560px);
+    min-height: 280px;
     transform: translate(-50%, -50%);
     background: #F4E6E5;
     border-radius: 12px;
@@ -191,7 +191,7 @@
     will-change: transform, opacity;
   }
   .letter-kicker { font: 400 clamp(.62rem, 1.35vw, .86rem) Jost, sans-serif; letter-spacing: .4em; text-transform: uppercase; color: #762b38; }
-  .letter-names { margin-top: .55rem; font: clamp(2.8rem, 9vw, 7rem)/1.08 'Great Vibes', cursive; color: #852d3c; text-shadow: 0 2px 0 rgba(255,255,255,.78); }
+  .letter-names { margin-top: .55rem; font: clamp(2.8rem, 9vw, 7rem)/1.08 'Great Vibes', cursive; white-space: nowrap; color: #852d3c; text-shadow: 0 2px 0 rgba(255,255,255,.78); }
   .couple-names { font-family: 'Great Vibes', cursive !important; }
   #cd-note .couple-names { display: inline-block; font-size: 1.4em; vertical-align: -.12em; }
   .letter-names > span { padding: 0 .18em; font: italic .58em 'Cormorant Garamond', Georgia, serif; color: #bd7c76; }
@@ -681,7 +681,9 @@
     /* phones need less scrolling to get through the envelope intro */
     #intro > .slot-runway { height: 380svh; }
 
-    #letter-card { left: 5%; right: 5%; top: 12%; bottom: 12%; }
+    #letter-envelope { width: 94vw; height: clamp(280px, 48vh, 440px); }
+    #letter-card { left: 5%; right: 5%; top: 12%; bottom: 12%; padding: 3%; }
+    .letter-names { font-size: clamp(1.65rem, 8.8vw, 3rem); }
   }
 
   /* Laptop-height viewports: the hero and scratch cards are held to exactly one
