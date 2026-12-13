@@ -588,6 +588,34 @@
     background: #BD555E; transition: width .35s ease;
   }
   .navlink:hover::after { width: 100%; }
+  #nav-mobile-menu a { color: #FFF7F6; }
+  #nav-mobile-menu a:hover,
+  #nav-mobile-menu a:focus-visible { color: #F7CDCA; }
+  #nav-mobile-menu a:last-child { color: #F7CDCA; }
+  #nav-mobile-menu a:last-child:hover,
+  #nav-mobile-menu a:last-child:focus-visible { color: #FFF7F6; }
+
+  /* Fixed theme colors keep the small feature icons legible when the CDN's
+     cached emerald palette does not match the custom site palette. */
+  #story .story-feature-icon {
+    color: #FFF7F6;
+    background: linear-gradient(135deg, #A84B57, #702633);
+    box-shadow: 0 4px 14px rgba(74,24,34,.2);
+  }
+  #story .story-feature-icon svg { stroke: currentColor; }
+
+  #celebrate .celebrate-title {
+    background: none;
+    -webkit-text-fill-color: #FFF7F6;
+    color: #FFF7F6;
+    text-shadow: 0 2px 14px rgba(43,12,19,.38);
+  }
+  #celebrate .celebrate-action-icon {
+    color: #702633;
+    background: linear-gradient(135deg, #FFF7F6, #F2C7C8);
+    box-shadow: 0 5px 18px rgba(43,12,19,.28), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  #celebrate .celebrate-action-icon svg { stroke: currentColor; }
 
   /* ---------- Motion bits ---------- */
   @keyframes pop-in { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.06) } 100% { transform: scale(1); opacity: 1 } }
