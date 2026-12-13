@@ -208,13 +208,11 @@ var startMusic = function () {};
     if (sheetProgress > 0.42) { letterCard.style.zIndex = '6'; }
     else { letterCard.style.zIndex = '2'; }
     if (letterMonogram) {
-      var monogramIn = phase(p, 0.53, 0.60);
-      var monogramOut = phase(p, 0.68, 0.86);
-      var monogramOpacity = monogramIn * (1 - monogramOut);
-      var monogramScale = 0.60 + 1.55 * phase(p, 0.53, 0.86);
-      var monogramLift = 150 * phase(p, 0.60, 0.86);
-      letterMonogram.style.opacity = monogramOpacity.toFixed(3);
-      letterMonogram.style.transform = 'translate(-50%,' + (-monogramLift).toFixed(1) + 'px) scale(' + monogramScale.toFixed(3) + ')';
+      var monogramProgress = easeInOut(phase(p, 0.02, 0.32));
+      var monogramScale = 1 + 1.6 * monogramProgress;
+      var monogramLift = 180 * monogramProgress;
+      letterMonogram.style.opacity = (1 - monogramProgress).toFixed(3);
+      letterMonogram.style.transform = 'translate(-50%,calc(-50% - ' + monogramLift.toFixed(1) + 'px)) scale(' + monogramScale.toFixed(3) + ')';
     }
     if (envelopeFront) { envelopeFront.style.opacity = String(1 - 0.28 * sheetProgress); }
     letterIntro.style.opacity = String(1 - phase(p, 0.9, 1));
