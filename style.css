@@ -620,6 +620,14 @@
     box-shadow: 0 5px 18px rgba(43,12,19,.28), inset 0 1px 0 rgba(255,255,255,.9);
   }
   #celebrate .celebrate-action-icon svg { stroke: currentColor; }
+  #celebrate .celebrate-action-title {
+    color: #FFF7F6 !important;
+    text-shadow: 0 1px 8px rgba(43,12,19,.38);
+  }
+  #celebrate .celebrate-action-copy {
+    color: #FFE8E6 !important;
+    opacity: 1 !important;
+  }
 
   /* ---------- Motion bits ---------- */
   @keyframes pop-in { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.06) } 100% { transform: scale(1); opacity: 1 } }
