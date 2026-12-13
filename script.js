@@ -517,7 +517,7 @@ var startMusic = function () {};
         var label = heroCountdown.querySelector('.hero-cd-label');
         if (label) { label.textContent = 'The celebration starts today'; }
       }
-      if (note) { note.textContent = 'Harsh & Ayushi are getting married today!'; }
+      if (note) { note.innerHTML = '<span class="couple-names">Harsh &amp; Ayushi</span> are getting married today!'; }
       clearInterval(timer);
       return;
     }
