@@ -203,7 +203,7 @@ var startMusic = function () {};
 
     /* 2 — bring the letter up from the envelope pocket */
     var sheetProgress = easeInOut(phase(p, 0.3, 0.88));
-    letterCard.style.transform = 'translateY(' + (24 - 38 * sheetProgress).toFixed(1) + '%) scale(' + (0.98 + 0.02 * sheetProgress).toFixed(3) + ')';
+    letterCard.style.transform = 'translateY(' + (6 - 20 * sheetProgress).toFixed(1) + '%) scale(' + (0.98 + 0.02 * sheetProgress).toFixed(3) + ')';
     letterCard.style.opacity = String(phase(p, 0.22, 0.48));
     if (sheetProgress > 0.42) { letterCard.style.zIndex = '6'; }
     else { letterCard.style.zIndex = '2'; }
