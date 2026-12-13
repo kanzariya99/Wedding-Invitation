@@ -179,6 +179,15 @@
     border: 1px solid rgba(157,45,59,.2);
     box-shadow: inset 0 0 0 5px rgba(255,255,255,.5);
   }
+  #envelope-side-left,
+  #envelope-side-right {
+    position: absolute; inset: 0; z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(155deg, #F8ECEB, #EAD3D3);
+    filter: drop-shadow(0 2px 3px rgba(82,25,36,.08));
+  }
+  #envelope-side-left { clip-path: polygon(0 0, 50% 58%, 0 100%); }
+  #envelope-side-right { clip-path: polygon(100% 0, 50% 58%, 100% 100%); }
   #letter-card {
     position: absolute; left: 8%; right: 8%; top: 10%; bottom: 10%; z-index: 2;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -209,7 +218,7 @@
   .letter-rule { width: clamp(100px, 24vw, 190px); height: 1px; margin-top: 1rem; background: linear-gradient(90deg, transparent, #b64753, transparent); }
   .letter-invite { margin-top: .9rem; font: 400 clamp(.66rem, 1.5vw, .9rem) Jost, sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #692632; }
   #envelope-front {
-    position: absolute; inset: auto 0 0; height: 62%; z-index: 3;
+    position: absolute; inset: auto 0 0; height: 62%; z-index: 4;
     clip-path: polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0 100%);
     background:
       linear-gradient(28deg, transparent 49.7%, rgba(157,45,59,.2) 49.9%, rgba(255,255,255,.8) 50.1%, transparent 50.35%),
