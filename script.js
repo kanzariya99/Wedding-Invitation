@@ -483,6 +483,7 @@ var startMusic = function () {};
 (function () {
   var wrap = document.getElementById('countdown');
   var note = document.getElementById('cd-note');
+  var heroCountdown = document.getElementById('hero-cd');
   if (!wrap) { return; }
 
   var units = [
@@ -510,11 +511,13 @@ var startMusic = function () {};
     var diff = WEDDING.target.getTime() - Date.now();
 
     if (diff <= 0) {
-      cells.days.textContent = '00';
-      cells.hours.textContent = '00';
-      cells.mins.textContent = '00';
-      cells.secs.textContent = '00';
-      note.textContent = 'Today is the day — Harsh & Ayushi are married!';
+      wrap.innerHTML = '<div class="countdown-finished">It’s the day!</div>';
+      if (heroCountdown) {
+        heroCountdown.classList.add('is-complete');
+        var label = heroCountdown.querySelector('.hero-cd-label');
+        if (label) { label.textContent = 'The celebration starts today'; }
+      }
+      if (note) { note.textContent = 'Harsh & Ayushi are getting married today!'; }
       clearInterval(timer);
       return;
     }
