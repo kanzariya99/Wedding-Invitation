@@ -582,7 +582,13 @@
     backdrop-filter: blur(12px);
     border-color: rgba(255,232,230,.22);
   }
-  .navlink { position: relative; }
+  #topnav .navlink {
+    position: relative;
+    color: #FFF7F6 !important;
+    text-shadow: 0 1px 8px rgba(43,12,19,.3);
+  }
+  #topnav .navlink:hover,
+  #topnav .navlink:focus-visible { color: #F7CDCA !important; }
   .navlink::after {
     content: ""; position: absolute; left: 0; bottom: -5px; height: 1px; width: 0;
     background: #BD555E; transition: width .35s ease;
