@@ -55,15 +55,15 @@
     background: none;
     background-clip: initial;
     -webkit-background-clip: initial;
-    color: #762B38;
-    -webkit-text-fill-color: #762B38;
-    -webkit-text-stroke: .45px rgba(255,247,246,.92);
-    text-shadow: 0 2px 8px rgba(55,17,24,.48);
+    color: #FFFCFB;
+    -webkit-text-fill-color: #FFFCFB;
+    -webkit-text-stroke: .25px rgba(112,38,51,.72);
+    text-shadow: 0 2px 9px rgba(43,12,19,.72);
   }
   #hero #hero-amp {
-    color: #762B38;
-    -webkit-text-stroke: .3px rgba(255,247,246,.92);
-    text-shadow: 0 2px 8px rgba(55,17,24,.48);
+    color: #FFFCFB;
+    -webkit-text-stroke: .2px rgba(112,38,51,.72);
+    text-shadow: 0 2px 9px rgba(43,12,19,.72);
   }
   .divider { height: 1px; background: var(--gold-line); }
 
