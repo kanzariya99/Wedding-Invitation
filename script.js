@@ -86,7 +86,7 @@ var startMusic = function () {};
   function retryOnGesture(event) {
     if (document.hidden || !document.hasFocus()) return;
     if (event.target && event.target.closest && event.target.closest('#music-toggle')) return;
-    if (!playing && !pending) { play(); }
+    if ((!playing && !pending) || resumeWhenForeground) { play(); }
   }
 
   function play() {
@@ -104,14 +104,22 @@ var startMusic = function () {};
       pending = true;
       p.then(function () {
         pending = false;
+        if (audio.paused || document.hidden || !document.hasFocus()) {
+          updatePlayingUI(false);
+          if (resumeWhenForeground) installGestureFallback();
+          return;
+        }
+        resumeWhenForeground = false;
         updatePlayingUI(true);
         removeGestureFallback();
       }).catch(function () {
         pending = false;
         updatePlayingUI(false);
+        if (resumeWhenForeground) installGestureFallback();
       });
       return;
     }
+    resumeWhenForeground = false;
     updatePlayingUI(true);
     removeGestureFallback();
   }
@@ -123,14 +131,27 @@ var startMusic = function () {};
   }
 
   function pauseForBackground() {
-    resumeWhenForeground = playing || pending || !audio.paused;
+    resumeWhenForeground = resumeWhenForeground || playing || pending || !audio.paused;
     if (resumeWhenForeground) pause();
   }
 
   function resumeInForeground() {
-    if (!resumeWhenForeground || document.hidden || !document.hasFocus()) return;
-    resumeWhenForeground = false;
-    play();
+    if (!resumeWhenForeground || document.hidden) return;
+    // Some browsers dispatch focus before document.hasFocus() flips back to
+    // true. Retry briefly after the event so returning to the tab resumes audio.
+    function retryFocus(attempt) {
+      if (!resumeWhenForeground || document.hidden) return;
+      if (document.hasFocus()) { play(); return; }
+      if (attempt < 8) window.setTimeout(function () { retryFocus(attempt + 1); }, 200);
+    }
+    window.setTimeout(function () { retryFocus(0); }, 150);
+  }
+
+  function installGestureFallback() {
+    document.addEventListener('pointerdown', retryOnGesture, { passive: true });
+    document.addEventListener('touchstart', retryOnGesture, { passive: true });
+    document.addEventListener('keydown', retryOnGesture);
+    document.addEventListener('wheel', retryOnGesture, { passive: true });
   }
 
   toggle.addEventListener('click', function () {
@@ -144,16 +165,14 @@ var startMusic = function () {};
     if (playing || pending) { pause(); } else { play(); }
   });
 
-  document.addEventListener('pointerdown', retryOnGesture, { passive: true });
-  document.addEventListener('touchstart', retryOnGesture, { passive: true });
-  document.addEventListener('keydown', retryOnGesture);
-  document.addEventListener('wheel', retryOnGesture, { passive: true });
+  installGestureFallback();
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) pauseForBackground();
     else resumeInForeground();
   });
   window.addEventListener('blur', pauseForBackground);
   window.addEventListener('focus', resumeInForeground);
+  window.addEventListener('pageshow', resumeInForeground);
   startMusic = function () { if (hasSource()) { play(); } };
   startMusic();
 })();
