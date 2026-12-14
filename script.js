@@ -51,6 +51,7 @@ var startMusic = function () {};
   var ring = document.getElementById('music-ring');
   var playing = false;
   var pending = false;
+  var resumeWhenForeground = false;
 
   function hasSource() {
     return !!(audio.getAttribute('src') || '').trim();
@@ -83,12 +84,18 @@ var startMusic = function () {};
   }
 
   function retryOnGesture(event) {
+    if (document.hidden || !document.hasFocus()) return;
     if (event.target && event.target.closest && event.target.closest('#music-toggle')) return;
     if (!playing && !pending) { play(); }
   }
 
   function play() {
-    if (!hasSource() || playing || pending) return;
+    if (!hasSource()) return;
+    if (document.hidden || !document.hasFocus()) {
+      resumeWhenForeground = true;
+      return;
+    }
+    if (playing || pending) return;
     audio.volume = 0.35;
     var p;
     try { p = audio.play(); }
@@ -115,7 +122,19 @@ var startMusic = function () {};
     updatePlayingUI(false);
   }
 
+  function pauseForBackground() {
+    resumeWhenForeground = playing || pending || !audio.paused;
+    if (resumeWhenForeground) pause();
+  }
+
+  function resumeInForeground() {
+    if (!resumeWhenForeground || document.hidden || !document.hasFocus()) return;
+    resumeWhenForeground = false;
+    play();
+  }
+
   toggle.addEventListener('click', function () {
+    resumeWhenForeground = false;
     if (!hasSource()) {
       toggle.setAttribute('title', 'Add a music file to the <audio> src to enable sound');
       toggle.classList.add('ring-1', 'ring-gold-500/60');
@@ -129,6 +148,12 @@ var startMusic = function () {};
   document.addEventListener('touchstart', retryOnGesture, { passive: true });
   document.addEventListener('keydown', retryOnGesture);
   document.addEventListener('wheel', retryOnGesture, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) pauseForBackground();
+    else resumeInForeground();
+  });
+  window.addEventListener('blur', pauseForBackground);
+  window.addEventListener('focus', resumeInForeground);
   startMusic = function () { if (hasSource()) { play(); } };
   startMusic();
 })();
