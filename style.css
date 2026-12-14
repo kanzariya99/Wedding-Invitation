@@ -64,6 +64,19 @@
   }
   #footer-icons { color: #F7CDCA; }
   #footer-signoff { color: rgba(255,232,230,.82); }
+  .nav-monogram-link { display: inline-flex; align-items: center; justify-content: center; }
+  .nav-monogram {
+    display: block;
+    width: 2.65rem;
+    height: 2.65rem;
+    object-fit: contain;
+    filter: brightness(1.6) saturate(.75);
+    transition: transform .25s ease, filter .25s ease;
+  }
+  .nav-monogram-link:hover .nav-monogram {
+    transform: scale(1.06);
+    filter: brightness(1.75) saturate(.8);
+  }
   /* Great Vibes' capitals and swashes rise well above the line box. With
      background-clip:text the gradient is only painted inside the element's own
      box, so any part of a glyph above it is simply never painted — the tops
