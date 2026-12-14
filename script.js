@@ -84,14 +84,14 @@ var startMusic = function () {};
   }
 
   function retryOnGesture(event) {
-    if (document.hidden || !document.hasFocus()) return;
+    if (document.hidden) return;
     if (event.target && event.target.closest && event.target.closest('#music-toggle')) return;
     if ((!playing && !pending) || resumeWhenForeground) { play(); }
   }
 
   function play() {
     if (!hasSource()) return;
-    if (document.hidden || !document.hasFocus()) {
+    if (document.hidden) {
       resumeWhenForeground = true;
       return;
     }
@@ -104,7 +104,7 @@ var startMusic = function () {};
       pending = true;
       p.then(function () {
         pending = false;
-        if (audio.paused || document.hidden || !document.hasFocus()) {
+        if (audio.paused || document.hidden) {
           updatePlayingUI(false);
           if (resumeWhenForeground) installGestureFallback();
           return;
@@ -137,14 +137,7 @@ var startMusic = function () {};
 
   function resumeInForeground() {
     if (!resumeWhenForeground || document.hidden) return;
-    // Some browsers dispatch focus before document.hasFocus() flips back to
-    // true. Retry briefly after the event so returning to the tab resumes audio.
-    function retryFocus(attempt) {
-      if (!resumeWhenForeground || document.hidden) return;
-      if (document.hasFocus()) { play(); return; }
-      if (attempt < 8) window.setTimeout(function () { retryFocus(attempt + 1); }, 200);
-    }
-    window.setTimeout(function () { retryFocus(0); }, 150);
+    play();
   }
 
   function installGestureFallback() {
@@ -170,8 +163,6 @@ var startMusic = function () {};
     if (document.hidden) pauseForBackground();
     else resumeInForeground();
   });
-  window.addEventListener('blur', pauseForBackground);
-  window.addEventListener('focus', resumeInForeground);
   window.addEventListener('pageshow', resumeInForeground);
   startMusic = function () { if (hasSource()) { play(); } };
   startMusic();
@@ -850,7 +841,7 @@ var startMusic = function () {};
   var url = window.location.href;
 
   var msg =
-    'You are invited! 💛\n\n' +
+    'You are invited! ❤️\n\n' +
     'Harsh & Ayushi are getting married!\n' +
     '📅 Wedding celebrations: 24–26 January 2027\n' +
     '🕘 Wedding Ceremony: 26 Jan, 09:00 AM onwards\n' +
