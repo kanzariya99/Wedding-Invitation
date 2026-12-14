@@ -27,7 +27,7 @@
 <!-- Alpine.js -->
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
 
-<link rel="stylesheet" href="style.css?v=2026-12-14-01" />
+<link rel="stylesheet" href="style.css?v=2026-12-14-02" />
 </head>
 
 <body class="bg-emerald-950 text-cream font-serif antialiased">
@@ -208,9 +208,6 @@
         <p class="mt-1.5 font-script text-4xl sm:text-6xl text-emerald-800">26 January</p>
         <p class="mt-1 font-serif text-2xl sm:text-3xl tracking-[.28em] text-emerald-900/80">2027</p>
         <div class="mt-2.5 mx-auto divider w-24"></div>
-        <p class="mt-1 font-sans text-[.68rem] sm:text-[.8rem] tracking-[.24em] uppercase text-emerald-900/65">
-          Botad, Gujarat
-        </p>
       </div>
       <canvas id="scratch-canvas" aria-hidden="true"></canvas>
       <div id="date-sparkles" aria-hidden="true"></div>
@@ -555,10 +552,21 @@
     <p id="footer-date" class="mt-6 font-sans text-[.62rem] tracking-[.32em] uppercase">
       24 &ndash; 26 January 2027 &middot; Barwala &amp; Botad, Gujarat
     </p>
-    <a id="footer-location-map" class="mt-5 inline-flex items-center justify-center gap-2" href="https://maps.app.goo.gl/T9D3Msex4oh7a5kZ6" target="_blank" rel="noopener noreferrer" aria-label="Open the wedding location in Google Maps">
-      <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
-      <span>View location on Google Maps</span>
-    </a>
+    <div id="footer-location" class="mt-6 mx-auto">
+      <p class="mb-3 font-sans text-[.68rem] tracking-[.16em] uppercase">Mahadev Banquets Hall</p>
+      <iframe
+        id="footer-location-map"
+        title="Interactive map showing Mahadev Banquets Hall in Botad, Gujarat"
+        src="https://www.google.com/maps?q=Mahadev%20Banquets%20Hall%2C%20Botad%2C%20Gujarat&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+      <a class="footer-map-link mt-3 inline-flex items-center justify-center gap-2" href="https://maps.app.goo.gl/T9D3Msex4oh7a5kZ6" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Open in Google Maps</span>
+      </a>
+    </div>
     <div id="footer-icons" class="mt-8 flex items-center justify-center gap-4">
       <i data-lucide="flower-2" class="w-4 h-4"></i>
       <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
@@ -570,6 +578,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=2026-12-14-01"></script>
+<script src="script.js?v=2026-12-14-02"></script>
 </body>
 </html>

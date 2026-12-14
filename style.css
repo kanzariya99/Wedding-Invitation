@@ -37,6 +37,16 @@
   #site-footer .divider { background: linear-gradient(90deg, transparent, #F7CDCA, transparent); }
   #footer-date { color: rgba(255,252,251,.92); }
   #footer-location-map {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    height: 320px;
+    margin: 0 auto;
+    border: 1px solid rgba(255,232,230,.42);
+    border-radius: 1rem;
+    background: #f6e8e6;
+  }
+  .footer-map-link {
     padding: .65rem 1rem;
     border: 1px solid rgba(255,232,230,.42);
     border-radius: 999px;
@@ -47,7 +57,7 @@
     text-decoration: none;
     transition: background-color .2s ease, border-color .2s ease, color .2s ease;
   }
-  #footer-location-map:hover, #footer-location-map:focus-visible {
+  .footer-map-link:hover, .footer-map-link:focus-visible {
     background: rgba(255,232,230,.12);
     border-color: #F7CDCA;
     color: #F7CDCA;
