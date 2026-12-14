@@ -845,7 +845,8 @@ var startMusic = function () {};
     'Harsh & Ayushi are getting married!\n' +
     '📅 Wedding celebrations: 24–26 January 2027\n' +
     '🕘 Wedding Ceremony: 26 Jan, 09:00 AM onwards\n' +
-    '📍 The Mahadev Hotel, Botad, Gujarat\n\n' +
+    '📍 Mahadev Banquet Hall, Botad, Gujarat\n' +
+    '🗺️ Location map: https://maps.app.goo.gl/T9D3Msex4oh7a5kZ6\n\n' +
     'View our wedding invitation here:\n' + url + '\n\n' +
     WEDDING.hashtag;
 
