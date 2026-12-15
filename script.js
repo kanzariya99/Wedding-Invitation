@@ -60,16 +60,20 @@ var startMusic = function () {};
   ];
 
   function chooseTrackForThisLoad() {
-    var previousTrack = '';
-    try { previousTrack = localStorage.getItem('wedding-invitation-last-track') || ''; }
+    var previousIndex = -1;
+    try {
+      var storedIndex = localStorage.getItem('wedding-invitation-track-index');
+      if (storedIndex !== null) previousIndex = parseInt(storedIndex, 10);
+    }
     catch (error) { /* Storage can be unavailable in private browsing. */ }
 
-    var choices = musicTracks.filter(function (track) { return track !== previousTrack; });
-    if (!choices.length) choices = musicTracks;
-    var track = choices[Math.floor(Math.random() * choices.length)];
-    audio.setAttribute('src', encodeURI(track));
-    try { localStorage.setItem('wedding-invitation-last-track', track); }
-    catch (error) { /* Random playback still works when storage is unavailable. */ }
+    if (!Number.isInteger(previousIndex) || previousIndex < -1 || previousIndex >= musicTracks.length) {
+      previousIndex = -1;
+    }
+    var nextIndex = (previousIndex + 1) % musicTracks.length;
+    audio.setAttribute('src', encodeURI(musicTracks[nextIndex]));
+    try { localStorage.setItem('wedding-invitation-track-index', String(nextIndex)); }
+    catch (error) { /* The rotation still works for this page load. */ }
   }
 
   function hasSource() {
