@@ -52,6 +52,25 @@ var startMusic = function () {};
   var playing = false;
   var pending = false;
   var resumeWhenForeground = false;
+  var musicTracks = [
+    'American Authors - Best Day Of My Life (Lyrics).mp3',
+    'Lyrical Dupatta Tera Nau Rang Da Partner Salman Khan, Govinda, Katrina, Lara Dutta.mp3',
+    'Maahi Ve Full Video - Kal Ho Naa Ho Shah Rukh Khan Saif Ali Preity Udit Narayan Karan J.mp3',
+    'Tenu Leke (Full Song) Salaam-E-Ishq Salman Khan, Rimi Sen, Priyanka Chopra.mp3'
+  ];
+
+  function chooseTrackForThisLoad() {
+    var previousTrack = '';
+    try { previousTrack = localStorage.getItem('wedding-invitation-last-track') || ''; }
+    catch (error) { /* Storage can be unavailable in private browsing. */ }
+
+    var choices = musicTracks.filter(function (track) { return track !== previousTrack; });
+    if (!choices.length) choices = musicTracks;
+    var track = choices[Math.floor(Math.random() * choices.length)];
+    audio.setAttribute('src', encodeURI(track));
+    try { localStorage.setItem('wedding-invitation-last-track', track); }
+    catch (error) { /* Random playback still works when storage is unavailable. */ }
+  }
 
   function hasSource() {
     return !!(audio.getAttribute('src') || '').trim();
@@ -159,6 +178,7 @@ var startMusic = function () {};
   });
 
   installGestureFallback();
+  chooseTrackForThisLoad();
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) pauseForBackground();
     else resumeInForeground();
