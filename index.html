@@ -27,7 +27,7 @@
 <!-- Alpine.js -->
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
 
-<link rel="stylesheet" href="style.css?v=2026-12-14-04" />
+<link rel="stylesheet" href="style.css?v=2026-12-15-01" />
 </head>
 
 <body class="bg-emerald-950 text-cream font-serif antialiased">
@@ -366,8 +366,13 @@
     <div class="day-stack mt-8">
       <template x-for="d in dates[side]" :key="'panel-' + side + d.id">
         <article x-show="day === d.id" class="day-panel glass rounded-2xl p-6 sm:p-10 text-center" :class="{ 'day-on': day === d.id }">
-          <div class="mx-auto w-14 h-14 rounded-full grid place-items-center bg-gradient-to-br from-gold-600 to-gold-300 text-emerald-900">
-            <i data-lucide="calendar-heart" class="w-6 h-6"></i>
+          <div class="schedule-icon-badge mx-auto w-14 h-14 rounded-full grid place-items-center">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M8 2v4M16 2v4" />
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M3 10h18" />
+              <path d="M12 18s-1.8-1.1-2.4-2.2a1.6 1.6 0 0 1 0-1.8 1.5 1.5 0 0 1 2.4 0 1.5 1.5 0 0 1 2.4 0 1.6 1.6 0 0 1 0 1.8C13.8 16.9 12 18 12 18z" />
+            </svg>
           </div>
           <p class="mt-6 font-sans text-[.58rem] tracking-[.28em] uppercase text-gold-300"
              x-text="side === 'bride' ? 'Bride’s Side' : 'Groom’s Side'"></p>

@@ -537,6 +537,13 @@
     box-shadow: 0 6px 20px rgba(43,12,19,.32), inset 0 1px 0 rgba(255,255,255,.9);
     font-weight: 600;
   }
+  #schedule .schedule-icon-badge {
+    color: #FFFCFB;
+    background: linear-gradient(135deg, #A84B57, #702633);
+    border: 1px solid rgba(255,232,230,.8);
+    box-shadow: 0 5px 16px rgba(43,12,19,.3), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  #schedule .schedule-icon-badge svg { display: block; color: #FFFCFB; stroke: currentColor; }
   #schedule .schedule-date-tab {
     border: 1px solid rgba(255,232,230,.42);
     color: rgba(255,245,244,.9);
