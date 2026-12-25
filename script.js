@@ -4,8 +4,8 @@
    ══════════════════════════════════════════════════════════ */
 var WEDDING = {
   couple: 'Harsh & Ayushi',
-  /* Wedding ceremony: 26 January 2027, 09:00 AM IST (UTC+05:30) */
-  target: new Date('2027-01-26T09:00:00+05:30'),
+  /* Wedding ceremony: 26 January 2027, 12:30 PM IST (UTC+05:30) */
+  target: new Date('2027-01-26T12:30:00+05:30'),
   hashtag: '#HarshWedsAyushi'
 };
 
